@@ -13,6 +13,7 @@ import { Dashboard } from './pages/Dashboard';
 import { Settings } from './pages/Settings';
 import { Simulator } from './pages/Simulator';
 import { History } from './pages/History';
+import { Ecommerce } from './pages/Ecommerce';
 
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   const { user, isLoading } = useAuth();
@@ -45,6 +46,14 @@ export default function App() {
               <Route path="simulate" element={<Simulator />} />
               <Route path="history" element={<History />} />
             </Route>
+            <Route path="/e-comerse" element={
+              <ProtectedRoute>
+                <Ecommerce />
+              </ProtectedRoute>
+            } />
+            {/* Aliases to avoid 404s */}
+            <Route path="/ecommerce" element={<Navigate to="/e-comerse" replace />} />
+            <Route path="/tienda" element={<Navigate to="/e-comerse" replace />} />
           </Routes>
         </BrowserRouter>
       </AppProvider>

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Outlet, Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Shield, Home, Settings, CreditCard, History, LogOut } from 'lucide-react';
+import { Shield, Home, Settings, CreditCard, History, LogOut, ShoppingBag } from 'lucide-react';
 import { cn } from '../lib/utils';
 
 export const Layout: React.FC = () => {
@@ -21,7 +21,6 @@ export const Layout: React.FC = () => {
   const navItems = [
     { path: '/', icon: Home, label: 'Dashboard' },
     { path: '/settings', icon: Settings, label: 'Regiones' },
-    { path: '/simulate', icon: CreditCard, label: 'Simulador' },
     { path: '/history', icon: History, label: 'Historial' },
   ];
 
