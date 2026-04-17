@@ -275,6 +275,9 @@ export const PaymentGateway: React.FC<PaymentGatewayProps> = ({ amount, onSucces
               </div>
             </div>
           )}
+        </div>
+      </div>
+
       {formError && (
         <div className="bg-app-danger/10 border border-app-danger/20 p-4 rounded-xl text-app-danger text-xs font-semibold flex items-center gap-2 animate-in slide-in-from-top-2 duration-300">
            <AlertCircle className="w-4 h-4" />
