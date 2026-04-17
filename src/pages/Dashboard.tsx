@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { useAuth } from '../context/AuthContext';
-import { Shield, ShieldAlert, ShieldCheck, Map, CreditCard, Clock, Activity, ArrowRight, Smartphone, AlertCircle, CheckCircle2, ShoppingBag } from 'lucide-react';
+import { Shield, ShieldAlert, ShieldCheck, Map, CreditCard, Clock, Activity, ArrowRight, Smartphone, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
@@ -81,15 +81,7 @@ export const Dashboard: React.FC = () => {
           <h1 className="text-2xl font-bold text-app-text">Hola {user?.email.split('@')[0]}</h1>
           <p className="text-app-muted mt-1 text-sm">¿Qué haremos hoy por tu seguridad?</p>
         </div>
-        <Link 
-          to="/e-comerse" 
-          target="_blank"
-          rel="noopener noreferrer"
-          className="bg-app-success hover:bg-green-600 text-white px-6 py-3 rounded-full text-sm font-semibold flex items-center justify-center gap-2 transition-all shadow-lg shadow-app-success/20"
-        >
-          <ShoppingBag className="w-4 h-4" />
-          Probar Protección (GeoStore)
-        </Link>
+
       </div>
 
       {/* Device Verification Alert/Simulator */}
@@ -226,27 +218,7 @@ export const Dashboard: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {/* External Store Launch Card */}
-        <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-6 text-white shadow-xl flex flex-col justify-between relative overflow-hidden group">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-16 -mt-16 group-hover:scale-110 transition-transform duration-500" />
-          <div className="relative z-10">
-            <div className="bg-white/10 w-12 h-12 rounded-2xl flex items-center justify-center mb-4 backdrop-blur-sm">
-              <ShoppingBag className="w-6 h-6 text-blue-300" />
-            </div>
-            <h3 className="text-xl font-bold mb-2">Simulación Real (GeoStore)</h3>
-            <p className="text-slate-300 text-sm mb-6 max-w-[240px]">
-              Prueba la protección en una plataforma de e-commerce externa simulada.
-            </p>
-          </div>
-          <Link 
-            to="/e-comerse" 
-            target="_blank"
-            rel="noopener noreferrer"
-            className="relative z-10 bg-white text-slate-900 py-3 rounded-xl font-bold text-center hover:bg-slate-100 transition-colors flex items-center justify-center gap-2"
-          >
-            Abrir GeoStore <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
+
 
         {/* Quick Actions / Configuration Summary */}
         <div className="bg-app-card border border-app-border rounded-2xl overflow-hidden flex flex-col h-full">

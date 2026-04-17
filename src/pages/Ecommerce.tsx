@@ -1,9 +1,12 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
-import { DEPARTAMENTOS_PERU } from '../types';
-import { ShoppingBag, Star, ShieldCheck, MapPin, CreditCard, ChevronRight, X, Loader2, ShieldAlert, Smartphone, StarHalf } from 'lucide-react';
-import { formatDeptName, cn } from '../lib/utils';
+import { ShoppingBag, Star, ShieldCheck, CreditCard, ChevronRight, X, Loader2, StarHalf } from 'lucide-react';
+import { cn } from '../lib/utils';
 import { PaymentGateway } from '../components/PaymentGateway.tsx';
+import { DEPARTAMENTOS_PERU } from '../types';
+import { formatDeptName } from '../lib/utils';
+import { MapPin } from 'lucide-react';
+
 
 interface Product {
   id: string;
@@ -78,7 +81,8 @@ export const Ecommerce: React.FC = () => {
   const [cart, setCart] = useState<Product[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
-  const [selectedDept, setSelectedDept] = useState(DEPARTAMENTOS_PERU[14]); // Default to Lima
+  const [simulatedRegion, setSimulatedRegion] = useState(DEPARTAMENTOS_PERU[14]); // Default to Lima
+
   
   if (!config) {
     return (
@@ -129,8 +133,36 @@ export const Ecommerce: React.FC = () => {
             Prueba la seguridad de <span className="font-bold text-app-success">GeoSecure Pay</span> en una tienda real.
           </p>
         </div>
-        <div className="absolute top-0 right-0 w-1/3 h-full opacity-10 flex items-center justify-center">
-            <ShoppingBag size={200} />
+        <div className="absolute top-0 right-0 w-full h-full pointer-events-none opacity-[0.03] flex items-center justify-end pr-12">
+            <ShoppingBag size={300} />
+        </div>
+
+        {/* Region Selector in Hero */}
+        <div className="absolute right-8 md:right-12 bottom-0 translate-y-1/2 z-20">
+          <div className="bg-white p-4 rounded-2xl shadow-xl border border-app-border min-w-[240px] animate-in slide-in-from-bottom-4 duration-500">
+             <div className="flex items-center gap-2 mb-2">
+                <div className="w-2 h-2 rounded-full bg-app-accent animate-pulse" />
+                <span className="text-[10px] font-bold text-app-muted uppercase tracking-wider">Ubicación de Simulación</span>
+             </div>
+             <div className="relative">
+                <select 
+                  value={simulatedRegion}
+                  onChange={(e) => setSimulatedRegion(e.target.value)}
+                  className="w-full pl-4 pr-10 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-app-accent font-bold text-sm text-app-text appearance-none cursor-pointer transition-all hover:bg-slate-100"
+                >
+                  {DEPARTAMENTOS_PERU.map(dept => (
+                    <option key={dept} value={dept}>
+                      {formatDeptName(dept)}
+                    </option>
+                  ))}
+                </select>
+                <ChevronRight className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-app-muted rotate-90 pointer-events-none" />
+             </div>
+             <p className="text-[9px] text-app-muted mt-2 flex items-center gap-1">
+                <MapPin className="w-3 h-3 text-app-accent" />
+                Detector de GeoSecure Pay activo
+             </p>
+          </div>
         </div>
       </div>
 
@@ -273,101 +305,26 @@ export const Ecommerce: React.FC = () => {
 
                 {/* Shipping & Payment Section */}
                 <div className="flex-1 p-8 flex flex-col justify-between overflow-auto">
-                   <div>
-                     <h2 className="text-2xl font-bold mb-8 flex items-center gap-3">
-                        <MapPin className="text-app-accent" />
-                        Detalles de Envío
-                     </h2>
-                     
-                     <div className="space-y-6">
-                        <div className="space-y-2">
-                           <label className="text-sm font-semibold text-app-muted">Provincia / Región de Entrega</label>
-                           <div className="relative">
-                             <select 
-                               value={selectedDept}
-                               onChange={(e) => setSelectedDept(e.target.value)}
-                               className={cn(
-                                 "w-full p-4 bg-gray-50 border rounded-xl focus:outline-none font-medium transition-colors appearance-none",
-                                 config.departamentosBloqueados.includes(selectedDept) 
-                                   ? "border-app-danger/30 text-app-danger focus:border-app-danger" 
-                                   : config.departamentosPermitidos.includes(selectedDept)
-                                     ? "border-app-success/30 text-app-success focus:border-app-success"
-                                     : "border-gray-200 focus:border-app-accent"
-                               )}
-                             >
-                               {DEPARTAMENTOS_PERU.map(dept => {
-                                 const isBlocked = config.departamentosBloqueados.includes(dept);
-                                 const isPermitted = config.departamentosPermitidos.includes(dept);
-                                 return (
-                                   <option key={dept} value={dept}>
-                                     {formatDeptName(dept)} {isBlocked ? ' (⚠️ Riesgo Alto)' : isPermitted ? ' (✅ Segura)' : ' (❓ Desconocida)'}
-                                   </option>
-                                 );
-                               })}
-                             </select>
-                             <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-app-muted">
-                               <ChevronRight className="w-4 h-4 rotate-90" />
-                             </div>
-                           </div>
-                        </div>
 
-                        {/* Security Preview Box */}
-                        <div className={cn(
-                          "p-4 rounded-xl border flex gap-3 items-start animate-in fade-in slide-in-from-top-2 duration-300",
-                          config.departamentosBloqueados.includes(selectedDept)
-                            ? "bg-app-danger/5 border-app-danger/10"
-                            : config.departamentosPermitidos.includes(selectedDept)
-                              ? "bg-app-success/5 border-app-success/10"
-                              : "bg-app-warning/5 border-app-warning/10"
-                        )}>
-                          <div className="mt-0.5">
-                            {config.departamentosBloqueados.includes(selectedDept) ? (
-                              <ShieldAlert className="w-4 h-4 text-app-danger" />
-                            ) : config.departamentosPermitidos.includes(selectedDept) ? (
-                              <ShieldCheck className="w-4 h-4 text-app-success" />
-                            ) : (
-                              <Smartphone className="w-4 h-4 text-app-warning" />
-                            )}
-                          </div>
-                          <div>
-                            <p className={cn(
-                              "text-xs font-bold",
-                              config.departamentosBloqueados.includes(selectedDept) ? "text-app-danger" : config.departamentosPermitidos.includes(selectedDept) ? "text-app-success" : "text-app-warning"
-                            )}>
-                              Análisis de GeoSecure Pay:
-                            </p>
-                            <p className="text-[10px] text-app-muted leading-relaxed mt-0.5">
-                              {config.departamentosBloqueados.includes(selectedDept) 
-                                ? "Esta región está bloqueada. El pago será rechazado automáticamente." 
-                                : config.departamentosPermitidos.includes(selectedDept)
-                                  ? "Región autorizada. El pago se procesará sin interrupciones."
-                                  : "Región no definida. Se requerirá verificación por SMS (OTP)."}
-                            </p>
-                          </div>
-                        </div>
+                   <div className="space-y-4">
+                      <div className="mb-4">
+                        <h2 className="text-2xl font-bold mb-2 flex items-center gap-3">
+                           <CreditCard className="text-app-accent" />
+                           Pasarela de Pago
+                        </h2>
+                        <p className="text-sm text-app-muted">Completa tus datos para procesar la transacción de forma segura.</p>
+                      </div>
 
-                        <div className="space-y-2">
-                           <label className="text-sm font-semibold text-app-muted">Dirección Completa</label>
-                           <input 
-                             type="text" 
-                             placeholder="Ej: Av. Javier Prado 123, San Borja"
-                             className="w-full p-4 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-app-accent"
-                             defaultValue="Av. Principal 456, "
-                           />
-                        </div>
-                     </div>
-                   </div>
-
-                   <div className="mt-8 space-y-4">
                       <PaymentGateway 
                         amount={totalPrice} 
-                        location={selectedDept} 
+                        simulatedRegion={simulatedRegion}
                         onSuccess={() => {
                           setCart([]);
                           setIsCheckoutOpen(false);
                           setIsCartOpen(false);
                         }}
                       />
+
                       <button 
                         onClick={() => setIsCheckoutOpen(false)}
                         className="w-full py-3 text-app-muted text-sm hover:text-app-text transition-colors"
