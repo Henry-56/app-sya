@@ -43,12 +43,6 @@ export const Settings: React.FC = () => {
     setPermitidos([]);
   };
 
-  const handlePermitAll = () => {
-    setIsSaved(false);
-    setPermitidos([...DEPARTAMENTOS_PERU]);
-    setBloqueados([]);
-  };
-
   const handleSave = () => {
     updateConfig({
       departamentosPermitidos: permitidos,
@@ -102,12 +96,6 @@ export const Settings: React.FC = () => {
               </h2>
               
               <div className="flex flex-wrap items-center gap-2">
-                <button
-                  onClick={handlePermitAll}
-                  className="px-3 py-1.5 bg-app-success/10 text-app-success text-[10px] font-bold uppercase rounded-lg hover:bg-app-success/20 transition-colors border border-app-success/20"
-                >
-                  Permitir Todos
-                </button>
                 <button
                   onClick={handleBlockAll}
                   className="px-3 py-1.5 bg-app-danger/10 text-app-danger text-[10px] font-bold uppercase rounded-lg hover:bg-app-danger/20 transition-colors border border-app-danger/20"
