@@ -34,6 +34,26 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   useEffect(() => {
     refreshData();
+
+    // Cross-tab synchronization
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === 'geo_secure_db') {
+        refreshData();
+      }
+    };
+
+    // Auto-refresh on window focus to ensure fresh data
+    const handleFocus = () => {
+      refreshData();
+    };
+
+    window.addEventListener('storage', handleStorage);
+    window.addEventListener('focus', handleFocus);
+    
+    return () => {
+      window.removeEventListener('storage', handleStorage);
+      window.removeEventListener('focus', handleFocus);
+    };
   }, [refreshData]);
 
   const updateConfig = (newConfig: Partial<UserConfig>) => {
@@ -52,18 +72,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (config.departamentosBloqueados.includes(departamento)) {
       estado = 'bloqueado';
     } else if (config.departamentosPermitidos.includes(departamento)) {
-      if (device.esConfiable) {
-        // Optional: Check limit
-        if (config.limiteMonto && monto > config.limiteMonto) {
-          estado = 'otp_requerido';
-        } else {
-          estado = 'aprobado';
-        }
-      } else {
-        estado = 'otp_requerido';
-      }
+      // For simulation synchronization, if it's permitted, we ALLOW it
+      // regardless of device trust or limits, unless we want to show those specific blocks.
+      estado = 'aprobado';
     } else {
-      // Not defined
+      // Not defined / Others -> Always require OTP
       estado = 'otp_requerido';
     }
 

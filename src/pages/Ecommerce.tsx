@@ -81,7 +81,14 @@ export const Ecommerce: React.FC = () => {
   const [cart, setCart] = useState<Product[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
-  const [simulatedRegion, setSimulatedRegion] = useState(DEPARTAMENTOS_PERU[14]); // Default to Lima
+  const [simulatedRegion, setSimulatedRegion] = useState(DEPARTAMENTOS_PERU[14]); // Initial fallback to Lima
+
+  // Synchronize initial region with permitidos
+  React.useEffect(() => {
+    if (config && config.departamentosPermitidos.length > 0) {
+      setSimulatedRegion(config.departamentosPermitidos[0]);
+    }
+  }, [config]);
 
   
   if (!config) {
