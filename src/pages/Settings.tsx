@@ -37,6 +37,18 @@ export const Settings: React.FC = () => {
     }
   };
 
+  const handleBlockAll = () => {
+    setIsSaved(false);
+    setBloqueados([...DEPARTAMENTOS_PERU]);
+    setPermitidos([]);
+  };
+
+  const handlePermitAll = () => {
+    setIsSaved(false);
+    setPermitidos([...DEPARTAMENTOS_PERU]);
+    setBloqueados([]);
+  };
+
   const handleSave = () => {
     updateConfig({
       departamentosPermitidos: permitidos,
@@ -83,17 +95,33 @@ export const Settings: React.FC = () => {
         {/* List Section */}
         <div className="lg:col-span-12 xl:col-span-7">
           <div className="bg-app-card rounded-2xl border border-app-border flex flex-col overflow-hidden h-full">
-            <div className="px-6 py-5 border-b border-app-border flex justify-between items-center bg-black/5">
+            <div className="px-6 py-5 border-b border-app-border flex flex-col md:flex-row justify-between items-center bg-black/5 gap-4">
               <h2 className="text-xs font-semibold uppercase tracking-wider text-app-muted flex items-center gap-2">
                 <Shield className="w-4 h-4" />
                 Gestión por Listado
               </h2>
-              <button
-                onClick={handleSave}
-                className="px-4 py-2 bg-app-accent text-white text-sm font-semibold rounded-lg hover:bg-blue-600 transition-colors border border-transparent active:scale-95 cursor-pointer shadow-lg shadow-app-accent/20"
-              >
-                Guardar Cambios
-              </button>
+              
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  onClick={handlePermitAll}
+                  className="px-3 py-1.5 bg-app-success/10 text-app-success text-[10px] font-bold uppercase rounded-lg hover:bg-app-success/20 transition-colors border border-app-success/20"
+                >
+                  Permitir Todos
+                </button>
+                <button
+                  onClick={handleBlockAll}
+                  className="px-3 py-1.5 bg-app-danger/10 text-app-danger text-[10px] font-bold uppercase rounded-lg hover:bg-app-danger/20 transition-colors border border-app-danger/20"
+                >
+                  Bloquear Todos
+                </button>
+                <div className="w-px h-6 bg-app-border mx-1 hidden md:block" />
+                <button
+                  onClick={handleSave}
+                  className="px-4 py-2 bg-app-accent text-white text-sm font-semibold rounded-lg hover:bg-blue-600 transition-colors border border-transparent active:scale-95 cursor-pointer shadow-lg shadow-app-accent/20"
+                >
+                  Guardar Cambios
+                </button>
+              </div>
             </div>
 
             <div className="p-0">
